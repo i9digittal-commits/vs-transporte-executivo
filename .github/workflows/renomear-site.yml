@@ -1,0 +1,21 @@
+name: Renomear site
+on:
+  push:
+    paths:
+      - '.github/workflows/renomear-site.yml'
+permissions:
+  contents: write
+jobs:
+  renomear:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Renomear arquivo corrigido para index.html
+        run: |
+          mv -f vs-transporte-executivo-index-corrigido.html index.html
+          rm -f .github/workflows/renomear-site.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Renomear arquivo corrigido para index.html"
+          git push
